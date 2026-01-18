@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Cuenta | Spitaweb</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles (Absolute Path) -->
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="onboarding-page">
+
+    <!-- Micro Banner Status -->
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <header class="header simple">
+        <div class="container header-inner">
+            <div class="brand">
+                <a href="/" class="brand-name">Spitaweb</a>
+            </div>
+            <a href="#" class="help-link" data-wa="Necesito ayuda con el alta">¿Ayuda?</a>
+        </div>
+    </header>
+
+    <main class="container onboarding-layout">
+        
+        <!-- Columna Izquierda: Formulario -->
+        <section class="form-column">
+            <h1 class="onboarding-title">Configuración de Infraestructura</h1>
+            <p class="onboarding-subtitle">Completá los datos de tu centro para calibrar el sistema.</p>
+
+            <form id="onboarding-form" class="spita-form">
+                
+                <div class="form-group">
+                    <label for="centro">Nombre del Centro / Clínica</label>
+                    <input type="text" id="centro" name="centro" required placeholder="Ej: Centro Médico Belgrano">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Tu Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad" name="ciudad" required placeholder="Buenos Aires">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Corporativo</label>
+                        <input type="email" id="email" name="email" required placeholder="admin@centro.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp (Admin)</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+54911...">
+                    </div>
+                </div>
+
+                <!-- Datos para ROI -->
+                <div class="divider"><span>Métricas Operativas</span></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profesionales">Cantidad Profesionales</label>
+                        <input type="number" id="profesionales" name="profesionales" min="1" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="turnos">Turnos por Mes (aprox)</label>
+                        <input type="number" id="turnos" name="turnos" min="10" value="400" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ticket">Ticket Promedio ($)</label>
+                        <input type="number" id="ticket" name="ticket" min="1000" value="15000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ausentismo">Ausentismo Actual (%)</label>
+                        <input type="number" id="ausentismo" name="ausentismo" min="0" max="100" value="20" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="especialidades">Especialidades principales</label>
+                    <input type="text" id="especialidades" name="especialidades" placeholder="Ej: Clínica, Pediatría, Cardiología">
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">Acepto los términos de servicio y política de privacidad.</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btn-pay" class="btn btn-primary full-width">
+                        <span class="btn-text">Pagar Online</span>
+                        <span class="loader hidden"></span>
+                    </button>
+                    <button type="button" id="btn-expert" class="btn btn-outline full-width mt-4" data-wa="Quiero validar si Spitaweb es para mi clínica antes de pagar.">
+                        Hablar con un experto
+                    </button>
+                </div>
+                <div id="error-msg" class="error-text hidden"></div>
+            </form>
+        </section>
+
+        <!-- Columna Derecha: Resumen Sticky -->
+        <aside class="summary-column">
+            <div class="card glass summary-card sticky-top">
+                <h3>Proyección Mensual</h3>
+                <div class="roi-live">
+                    <div class="roi-row negative">
+                        <span>Pérdida actual (Ausentismo):</span>
+                        <strong id="roi-loss">$0</strong>
+                    </div>
+                    <div class="roi-row positive">
+                        <span>Recuperable con Spitaweb:</span>
+                        <strong id="roi-recovery">$0</strong>
+                    </div>
+                    <hr class="glass-divider">
+                    <div class="roi-row total">
+                        <span>Balance Neto Proyectado:</span>
+                        <strong id="roi-net">$0</strong>
+                    </div>
+                </div>
+                
+                <div class="plan-summary mt-6">
+                    <h4>Estás contratando:</h4>
+                    <div class="plan-row">
+                        <span>Plan Infraestructura</span>
+                        <span>$99/mes</span>
+                    </div>
+                    <p class="small-text">Setup instantáneo. Cancelación libre.</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Script (Absolute Path) -->
+    <script src="/assets/app.js"></script>
+</body>
+</html>
